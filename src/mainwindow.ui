@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>820</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>LR(1) 语法分析器</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_root">
+    <item>
+     <layout class="QGridLayout" name="gridLayout_toolbar">
+      <property name="horizontalSpacing">
+       <number>12</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QPushButton" name="btnOpenGrammar">
+        <property name="text">
+         <string>打开文法文件</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="lineGrammarPath">
+        <property name="placeholderText">
+         <string>文法文件路径...</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QPushButton" name="btnOpenLex">
+        <property name="text">
+         <string>打开词法输出</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QLineEdit" name="lineLexPath">
+        <property name="placeholderText">
+         <string>lex 输出文件路径...</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="4">
+       <widget class="QPushButton" name="btnRunParsing">
+        <property name="text">
+         <string>开始语法分析</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tabGrammar">
+       <attribute name="title">
+        <string>文法</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_grammar">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_grammarActions">
+          <item>
+           <widget class="QPushButton" name="btnComputeFF">
+            <property name="text">
+             <string>计算 First/Follow</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelStartSymbol">
+            <property name="text">
+             <string>开始符号: -</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="textGrammar">
+          <property name="placeholderText">
+           <string>在此显示或编辑BNF文法，每行形如：A-&gt;B c | d</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabFirstFollow">
+       <attribute name="title">
+        <string>First / Follow</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="horizontalLayout_firstfollow">
+        <item>
+         <layout class="QVBoxLayout" name="verticalLayout_first">
+          <item>
+           <widget class="QLabel" name="labelFirst">
+            <property name="text">
+             <string>First 集合</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableView" name="tableFirst"/>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="verticalLayout_follow">
+          <item>
+           <widget class="QLabel" name="labelFollow">
+            <property name="text">
+             <string>Follow 集合</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableView" name="tableFollow"/>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabLR0">
+       <attribute name="title">
+        <string>LR(0) / SLR</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_lr0">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_lr0Actions">
+          <item>
+           <widget class="QPushButton" name="btnBuildLR0">
+            <property name="text">
+             <string>生成 LR(0) DFA</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelSLRResult">
+            <property name="text">
+             <string>SLR(1) 判定: 未计算</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_lr0Views">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_lr0States">
+            <item>
+             <widget class="QLabel" name="labelLR0States">
+              <property name="text">
+               <string>LR(0) 项目集</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableView" name="tableLR0States"/>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_lr0Edges">
+            <item>
+             <widget class="QLabel" name="labelLR0Edges">
+              <property name="text">
+               <string>DFA 边/转换</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableView" name="tableLR0Edges"/>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabLR1">
+       <attribute name="title">
+        <string>LR(1) 自动机与表</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_lr1">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_lr1Actions">
+          <item>
+           <widget class="QPushButton" name="btnBuildLR1">
+            <property name="text">
+             <string>生成 LR(1) DFA 和表</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_3">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_lr1Views">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_lr1States">
+            <item>
+             <widget class="QLabel" name="labelLR1States">
+              <property name="text">
+               <string>LR(1) 项目集</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableView" name="tableLR1States"/>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_lr1Edges">
+            <item>
+             <widget class="QLabel" name="labelLR1Edges">
+              <property name="text">
+               <string>DFA 边/转换</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableView" name="tableLR1Edges"/>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="verticalLayout_lr1Table">
+          <item>
+           <widget class="QLabel" name="labelLR1Table">
+            <property name="text">
+             <string>LR(1) 分析表</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableView" name="tableLR1"/>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabParsing">
+       <attribute name="title">
+        <string>分析过程与语法树</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_parsing">
+        <item>
+         <widget class="QTableView" name="tableParsing">
+          <property name="statusTip">
+           <string>显示LR(1)分析步骤</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_trees">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_treeDir">
+            <item>
+             <widget class="QLabel" name="labelTreeDir">
+              <property name="text">
+               <string>目录式语法树</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTreeView" name="treeDirectory"/>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_treeGraph">
+            <item>
+             <widget class="QLabel" name="labelTreeGraph">
+              <property name="text">
+               <string>多叉树视图</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGraphicsView" name="treeGraph"/>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabQuad">
+       <attribute name="title">
+        <string>中间代码（四元组）</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_quad">
+        <item>
+         <widget class="QTableView" name="tableQuad"/>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1280</width>
+     <height>25</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
